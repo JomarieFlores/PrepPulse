@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Utility Bar & Motion Toggle
+   ========================================================================== */
+   
+/* The checkbox pauses all continuous animations on this page. */
+.utility {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.utility label {
+  padding: 2px;
+  font-size: 13px;
+  border: 0;
+  gap: 8px;
+}
+
+.utility label:has(:checked) {
+  background: transparent;
+}
+
+.utility input {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--gold);
+}
+
+/* ==========================================================================
+   Hero Banner & Ticker Bulletin
+   ========================================================================== */
+
+.banner {
+  overflow: hidden;
+}
+
+.banner .slide {
+  opacity: 0;
+  object-position: center;
+}
+
+.banner h1 span,
+.banner h1 em {
+  display: block;
+}
+
+.banner h1::after {
+  content: "";
+  display: block;
+  width: 82px;
+  height: 3px;
+  margin-top: 22px;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+.banner::after {
+  background:
+    linear-gradient(90deg, var(--banner-start), var(--banner-mid) 43%, var(--banner-end)),
+    linear-gradient(transparent, var(--banner-bottom));
+}
+
+.bulletin {
+  display: flex;
+  align-items: center;
+  background: var(--green-dark);
+  color: var(--white);
+  font-size: 14px;
+}
+
+.bulletin strong {
+  padding: 14px var(--edge);
+  background: var(--gold);
+  color: var(--green-deep);
+  white-space: nowrap;
+}
+
+.track {
+  overflow: hidden;
+  flex: 1;
+}
+
+.strip {
+  display: flex;
+  width: max-content;
+}
+
+.strip span {
+  padding: 0 25px;
+}
+
+.strip span + span {
+  display: none;
+}
+
+.bulletin:hover .strip {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Navigation & Status Indicators
+   ========================================================================== */
+
+nav a:not(:last-child) {
+  position: relative;
+  text-decoration: none;
+}
+
+nav a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+nav a:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+
+.Critical::before,
+.Warning::before,
+.Advisory::before,
+.Unknown::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 7px 1px 0;
+}
+
+.Critical::before {
+  background: var(--critical-dot);
+}
+
+.Warning::before {
+  background: var(--warning-dot);
+}
+
+.Advisory::before {
+  background: var(--advisory-dot);
+}
+
+.Unknown::before {
+  background: var(--unknown-dot);
+}
+
+/* ==========================================================================
+   Keyframe Definitions
+   ========================================================================== */
+
+@keyframes zoom {
+  to {
+    transform: scale(1.085);
+  }
+}
+
+@keyframes dissolve {
+  0%, 40%, 100% {
+    opacity: 0;
+  }
+
+  50%, 90% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--critical-dot);
+  }
+
+  75%, 100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@keyframes travel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes approach {
+  from {
+    opacity: 0.65;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Motion Preferences & Pause Controls
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner img {
+    animation: zoom 10s ease-in-out infinite alternate;
+  }
+
+  .banner .slide {
+    animation:
+      dissolve 20s infinite,
+      zoom 10s ease-in-out infinite alternate-reverse;
+  }
+
+  .banner h1 > * {
+    animation: rise 0.65s ease-out backwards;
+  }
+
+  .banner h1 span:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .banner h1 em {
+    animation-delay: 0.32s;
+  }
+
+  .banner h1::after {
+    animation: line 0.65s 0.5s backwards;
+  }
+
+  .strip {
+    animation: travel 38s linear infinite;
+  }
+
+  .strip span + span {
+    display: block;
+  }
+
+  .Critical::before {
+    animation: pulse 2.5s infinite;
+  }
+
+  .preview,
+  .feature img,
+  .banner a,
+  .call,
+  nav a::after {
+    transition:
+      transform 0.28s,
+      box-shadow 0.28s,
+      background-color 0.28s;
+  }
+
+  .preview:hover,
+  .banner a:hover,
+  .call:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px var(--shadow-card);
+  }
+
+  .feature img:hover {
+    transform: scale(1.035);
+  }
+
+  details[open] > :not(summary) {
+    animation: rise 0.25s ease-out;
+  }
+
+  @supports (animation-timeline: view()) {
+    .feature,
+    .preview {
+      animation: approach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+
+  body:has(#pause:checked) main *,
+  body:has(#pause:checked) main ::before,
+  body:has(#pause:checked) main ::after {
+    animation-play-state: paused;
+  }
+
+  body:has(#pause:checked) .banner h1 > *,
+  body:has(#pause:checked) .banner h1::after,
+  body:has(#pause:checked) details[open] > :not(summary),
+  body:has(#pause:checked) .feature,
+  body:has(#pause:checked) .preview {
+    animation: none;
+  }
+}
+
+body:has(#pause:checked) .strip {
+  animation: none;
+  width: auto;
+  padding-block: 10px;
+}
+
+body:has(#pause:checked) .strip span + span {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .strip {
+    width: auto;
+    padding-block: 10px;
+    animation: none;
+  }
+
+  .strip span + span,
+  .utility label {
+    display: none;
+  }
+
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Overrides
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .banner::after {
+    background: var(--banner-mobile);
+  }
+
+  .banner h1 {
+    font-size: clamp(35px, 10vw, 48px);
+  }
+
+  .bulletin strong {
+    padding: 12px;
+  }
+
+  .utility {
+    gap: 4px 14px;
+  }
+}
+
+/* ==========================================================================
+   Page-to-Page Transition Motion
+   ========================================================================== */
+
+/* 1. Cross-Document Transitions (Between separate .html files) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Keep the header and utility bar stationary during transitions */
+  .utility {
+    view-transition-name: utility-bar;
+  }
+
+  header {
+    view-transition-name: main-header;
+  }
+
+  /* Animate the main content area on exit and entry */
+  main {
+    view-transition-name: page-content;
+  }
+
+  ::view-transition-old(page-content) {
+    animation: page-exit 0.22s ease-in forwards;
+  }
+
+  ::view-transition-new(page-content) {
+    animation: page-enter 0.35s ease-out backwards;
+  }
+
+  /* 2. Single-Page Target Transitions (For .view:target sections) */
+  .view:target {
+    animation: page-enter 0.35s ease-out;
+  }
+}
+
+/* Disable transitions when the user checks the #pause box */
+body:has(#pause:checked) {
+  view-transition-name: none;
+}
+
+body:has(#pause:checked) .utility,
+body:has(#pause:checked) header,
+body:has(#pause:checked) main {
+  view-transition-name: none;
+}
+
+body:has(#pause:checked) .view:target {
+  animation: none;
+}
+
+@keyframes page-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

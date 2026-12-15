@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barangay Alerts |  PrepPulse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="utility">
+    <strong>CLASSROOM SIMULATION · NO LIVE ALERTS</strong>
+    <label>
+      <input id="pause" type="checkbox">
+      Pause motion
+    </label>
+    <span>
+      <a href="https://butuan.gov.ph">City announcements ↗</a>
+      &nbsp; &nbsp;
+      <a href="https://dost.gov.ph">PAGASA ↗</a>
+    </span>
+  </div>
+
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="39" height="45" viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 2L37 8V22Q37 35 20 44Q3 35 3 22V8Z" />
+        <path d="M8 25Q14 21 20 25T32 25M10 31Q14 28 20 31T30 31" />
+        <path stroke="var(--gold)" stroke-width="4" d="M20 9V21M14 15H26" />
+      </svg>
+      PrepPulse
+    </a>
+
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="alerts.html" aria-current="page">Barangay Alerts</a>
+      <a href="disasters.html">Disaster Guide</a>
+      <a href="evacuation.html">Evacuation</a>
+      <a href="survival.html">Survival Kit</a>
+      <a href="about.html">About</a>
+      <a href="hotlines.html">Hotlines</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="lead">
+      <p class="eyebrow">Butuan City &nbsp; / &nbsp; Practice exercise</p>
+      <h1>Barangay alerts</h1>
+      <p>In this fictional exercise, choose a barangay to see what happened and what to do next.</p>
+      <div class="counts">
+        <b>2 critical</b>
+        <b>1 warning</b>
+        <b>1 advisory</b>
+        <b>2 unknown</b>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="top">
+        <h2>Local reports</h2>
+        <span>Exercise date · 14 Dec 2026 · PHT</span>
+      </div>
+
+      <div class="reports">
+        <details id="san-vicente" open>
+          <summary>
+            <span class="row">
+              <strong>San Vicente</strong>
+              <span>Flood</span>
+              <b class="Critical">Critical</b>
+              <span>4:00 PM</span>
+            </span>
+          </summary>
+          <div class="report">
+            <small>Simulation · San Vicente · Critical</small>
+            <h3>Low-lying residential streets</h3>
+            <p>Water covers a road near several homes.</p>
+            <p><strong>What to do</strong> — Move to higher ground early. Do not cross floodwater on foot or by vehicle.</p>
+            <div class="actions">
+              <a href="evacuation.html">Plan an evacuation →</a>
+              <a href="https://google.com">Find San Vicente on Google Maps ↗</a>
+              <a href="hotlines.html">Emergency contacts →</a>
+            </div>
+          </div>
+        </details>
+
+        <details id="doongan">
+          <summary>
+            <span class="row">
+              <strong>Doongan</strong>
+              <span>Flood</span>
+              <b class="Warning">Warning</b>
+              <span>3:50 PM</span>
+            </span>
+          </summary>
+          <div class="report">
+            <small>Simulation · Doongan · Warning</small>
+            <h3>Roads near drainage channels</h3>
+            <p>Water is rising beside a neighborhood road.</p>
+            <p><strong>What to do</strong> — Check local instructions before leaving. Prepare your bag and choose a route away from floodwater.</p>
+            <div class="actions">
+              <a href="survival.html">Check your go bag →</a>
+              <a href="https://google.com">Find Doongan on Google Maps ↗</a>
+              <a href="hotlines.html">Emergency contacts →</a>
+            </div>
+          </div>
+        </details>
+
+        <details id="baan-riverside">
+          <summary>
+            <span class="row">
+              <strong>Baan Riverside</strong>
+              <span>Flood</span>
+              <b class="Advisory">Advisory</b>
+              <span>3:40 PM</span>
+            </span>
+          </summary>
+          <div class="report">
+            <small>Simulation · Baan Riverside · Advisory</small>
+            <h3>Riverbank households</h3>
+            <p>A household notices rising river levels.</p>
+            <p><strong>What to do</strong> — Monitor PAGASA and barangay announcements. Keep documents dry and prepare to leave if directed.</p>
+            <div class="actions">
+              <a href="disasters.html">Read flood guidance →</a>
+              <a href="https://google.com">Find Baan Riverside on Google Maps ↗</a>
+              <a href="hotlines.html">Emergency contacts →</a>
+            </div>
+          </div>
+        </details>
+
+        <details id="bancasi" open>
+          <summary>
+            <span class="row">
+              <strong>Bancasi</strong>
+              <span>Fire</span>
+              <b class="Critical">Critical</b>
+              <span>3:35 PM</span>
+            </span>
+          </summary>
+          <div class="report">
+            <small>Simulation · Bancasi · Critical</small>
+            <h3>Residential block</h3>
+            <p>Smoke is coming from a house.</p>
+            <p><strong>What to do</strong> — If inside a burning building, get out and stay out. In a real fire, contact emergency services from a safe place.</p>
+            <div class="actions">
+              <a href="disasters.html">Read fire guidance →</a>
+              <a href="https://google.com">Find Bancasi on Google Maps ↗</a>
+              <a href="hotlines.html">Emergency contacts →</a>
+            </div>
+          </div>
+        </details>
+
+        <details id="libertad">
+          <summary>
+            <span class="row">
+              <strong>Libertad</strong>
+              <span>No report</span>
+              <b class="Unknown">Unknown</b>
+              <span>3:20 PM</span>
+            </span>
+          </summary>
+          <div class="report">
+            <small>Simulation · Libertad · Unknown</small>
+            <h3>No area specified</h3>
+            <p>No incident was entered for this exercise.</p>
+            <p><strong>What to do</strong> — Missing information does not establish safety. Check official advisories before travel.</p>
+            <div class="actions">
+              <a href="evacuation.html">Review your family plan →</a>
+              <a href="https://google.com">Find Libertad on Google Maps ↗</a>
+              <a href="hotlines.html">Emergency contacts →</a>
+            </div>
+          </div>
+        </details>
+
+        <details id="ampayon">
+          <summary>
+            <span class="row">
+              <strong>Ampayon</strong>
+              <span>No report</span>
+              <b class="Unknown">Unknown</b>
+              <span>3:10 PM</span>
+            </span>
+          </summary>
+          <div class="report">
+            <small>Simulation · Ampayon · Unknown</small>
+            <h3>No area specified</h3>
+            <p>This exercise has no update for the area.</p>
+            <p><strong>What to do</strong> — Confirm conditions with local authorities. Never assume an unreported road is clear.</p>
+            <div class="actions">
+              <a href="survival.html">Prepare a go bag →</a>
+              <a href="https://google.com">Find Ampayon on Google Maps ↗</a>
+              <a href="hotlines.html">Emergency contacts →</a>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <p class="note">The labels are for this exercise only. Maps show barangay searches, not incident sites or safe routes. Unknown means there is no report.</p>
+
+      <h2>For real emergencies</h2>
+      <p>Check current city announcements and weather bulletins. Do not call emergency lines during the exercise.</p>
+      <div class="actions">
+        <a href="hotlines.html">Emergency contacts →</a>
+        <a href="evacuation.html">Evacuation guide →</a>
+      </div>
+
+      <h2>Official updates</h2>
+      <ul class="links">
+        <li><a href="https://dost.gov.ph">PAGASA • Weather advisories ↗</a></li>
+        <li><a href="https://butuan.gov.ph">Butuan City Government • Announcements ↗</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <strong>PrepPulse · Butuan City</strong>
+    <a href="about.html">Sources and credits</a>
+    <a href="hotlines.html">Emergency contacts</a>
+    <span>ITE 10 · Student project</span>
+  </footer>
+</body>
+
+</html>
