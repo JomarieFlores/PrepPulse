@@ -1,7 +1,7 @@
 /* ==========================================================================
    Utility Bar & Motion Toggle
    ========================================================================== */
-   
+
 /* The checkbox pauses all continuous animations on this page. */
 .utility {
   flex-wrap: wrap;
@@ -37,6 +37,10 @@
 .banner .slide {
   opacity: 0;
   object-position: center;
+}
+
+.banner .slide:first-of-type {
+  opacity: 1;
 }
 
 .banner h1 span,
@@ -161,11 +165,15 @@ nav a:is(:hover, :focus-visible, [aria-current])::after {
 }
 
 @keyframes dissolve {
-  0%, 40%, 100% {
+  0%, 20% {
+    opacity: 1;
+  }
+
+  25%, 95% {
     opacity: 0;
   }
 
-  50%, 90% {
+  100% {
     opacity: 1;
   }
 }
@@ -216,19 +224,54 @@ nav a:is(:hover, :focus-visible, [aria-current])::after {
   }
 }
 
+@keyframes page-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ==========================================================================
    Motion Preferences & Pause Controls
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
   .banner img {
-    animation: zoom 10s ease-in-out infinite alternate;
+    animation: zoom 12s ease-in-out infinite alternate;
   }
 
   .banner .slide {
     animation:
-      dissolve 20s infinite,
-      zoom 10s ease-in-out infinite alternate-reverse;
+      dissolve 24s infinite,
+      zoom 12s ease-in-out infinite alternate;
+  }
+
+  .banner .slide:nth-of-type(1) {
+    animation-delay: 0s;
+  }
+
+  .banner .slide:nth-of-type(2) {
+    animation-delay: 6s;
+  }
+
+  .banner .slide:nth-of-type(3) {
+    animation-delay: 12s;
+  }
+
+  .banner .slide:nth-of-type(4) {
+    animation-delay: 18s;
   }
 
   .banner h1 > * {
@@ -340,6 +383,54 @@ body:has(#pause:checked) .strip span + span {
 }
 
 /* ==========================================================================
+   Page-to-Page Transition Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .utility {
+    view-transition-name: utility-bar;
+  }
+
+  header {
+    view-transition-name: main-header;
+  }
+
+  main {
+    view-transition-name: page-content;
+  }
+
+  ::view-transition-old(page-content) {
+    animation: page-exit 0.22s ease-in forwards;
+  }
+
+  ::view-transition-new(page-content) {
+    animation: page-enter 0.35s ease-out backwards;
+  }
+
+  .view:target {
+    animation: page-enter 0.35s ease-out;
+  }
+}
+
+body:has(#pause:checked) {
+  view-transition-name: none;
+}
+
+body:has(#pause:checked) .utility,
+body:has(#pause:checked) header,
+body:has(#pause:checked) main {
+  view-transition-name: none;
+}
+
+body:has(#pause:checked) .view:target {
+  animation: none;
+}
+
+/* ==========================================================================
    Mobile Overrides
    ========================================================================== */
 
@@ -358,76 +449,5 @@ body:has(#pause:checked) .strip span + span {
 
   .utility {
     gap: 4px 14px;
-  }
-}
-
-/* ==========================================================================
-   Page-to-Page Transition Motion
-   ========================================================================== */
-
-/* 1. Cross-Document Transitions (Between separate .html files) */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
-  /* Keep the header and utility bar stationary during transitions */
-  .utility {
-    view-transition-name: utility-bar;
-  }
-
-  header {
-    view-transition-name: main-header;
-  }
-
-  /* Animate the main content area on exit and entry */
-  main {
-    view-transition-name: page-content;
-  }
-
-  ::view-transition-old(page-content) {
-    animation: page-exit 0.22s ease-in forwards;
-  }
-
-  ::view-transition-new(page-content) {
-    animation: page-enter 0.35s ease-out backwards;
-  }
-
-  /* 2. Single-Page Target Transitions (For .view:target sections) */
-  .view:target {
-    animation: page-enter 0.35s ease-out;
-  }
-}
-
-/* Disable transitions when the user checks the #pause box */
-body:has(#pause:checked) {
-  view-transition-name: none;
-}
-
-body:has(#pause:checked) .utility,
-body:has(#pause:checked) header,
-body:has(#pause:checked) main {
-  view-transition-name: none;
-}
-
-body:has(#pause:checked) .view:target {
-  animation: none;
-}
-
-@keyframes page-exit {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
